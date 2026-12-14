@@ -1,0 +1,181 @@
+{
+  "transformers": "5.20.2",
+  "python": "3.13.18",
+  "model_id": "sagorsarker/bangla-bert-base",
+  "hub_default": {
+    "train_src": {
+      "n_texts": 4567,
+      "unk_rate_%": 0.02,
+      "roundtrip_exact_%": 20.8,
+      "chars_that_are_unk_alone": [
+        [
+          "ৌ",
+          "U+09CC",
+          6
+        ]
+      ]
+    },
+    "val_src": {
+      "n_texts": 645,
+      "unk_rate_%": 0.02,
+      "roundtrip_exact_%": 6.0,
+      "chars_that_are_unk_alone": [
+        [
+          "ৌ",
+          "U+09CC",
+          1
+        ]
+      ]
+    },
+    "train_tgt": {
+      "n_texts": 4567,
+      "unk_rate_%": 0.17,
+      "roundtrip_exact_%": 32.7,
+      "chars_that_are_unk_alone": [
+        [
+          "ৌ",
+          "U+09CC",
+          51
+        ]
+      ]
+    },
+    "val_tgt": {
+      "n_texts": 645,
+      "unk_rate_%": 0.1,
+      "roundtrip_exact_%": 21.2,
+      "chars_that_are_unk_alone": [
+        [
+          "ৌ",
+          "U+09CC",
+          6
+        ]
+      ]
+    },
+    "test_src_first500_original_check": {
+      "n_texts": 500,
+      "unk_rate_%": 0.0,
+      "roundtrip_exact_%": 5.4,
+      "chars_that_are_unk_alone": []
+    }
+  },
+  "keep_marks": {
+    "train_src": {
+      "n_texts": 4567,
+      "unk_rate_%": 6.91,
+      "roundtrip_exact_%": 65.2,
+      "chars_that_are_unk_alone": [
+        [
+          "্",
+          "U+09CD",
+          703
+        ]
+      ]
+    },
+    "val_src": {
+      "n_texts": 645,
+      "unk_rate_%": 7.09,
+      "roundtrip_exact_%": 53.3,
+      "chars_that_are_unk_alone": [
+        [
+          "্",
+          "U+09CD",
+          140
+        ]
+      ]
+    },
+    "train_tgt": {
+      "n_texts": 4567,
+      "unk_rate_%": 9.95,
+      "roundtrip_exact_%": 67.0,
+      "chars_that_are_unk_alone": [
+        [
+          "্",
+          "U+09CD",
+          62
+        ],
+        [
+          "়",
+          "U+09BC",
+          2
+        ]
+      ]
+    },
+    "val_tgt": {
+      "n_texts": 645,
+      "unk_rate_%": 10.18,
+      "roundtrip_exact_%": 59.2,
+      "chars_that_are_unk_alone": [
+        [
+          "্",
+          "U+09CD",
+          12
+        ]
+      ]
+    },
+    "test_src_first500_original_check": {
+      "n_texts": 500,
+      "unk_rate_%": 7.04,
+      "roundtrip_exact_%": 54.8,
+      "chars_that_are_unk_alone": [
+        [
+          "্",
+          "U+09CD",
+          107
+        ]
+      ]
+    }
+  },
+  "selected_on_train_val": "keep_marks",
+  "selected_in_paper_run": "keep_marks",
+  "probe": {
+    "য় precomposed U+09DF": {
+      "tokens": [
+        "য়"
+      ],
+      "has_unk": false
+    },
+    "য় decomposed U+09AF+U+09BC": {
+      "tokens": [
+        "য়"
+      ],
+      "has_unk": false
+    },
+    "ড় precomposed U+09DC": {
+      "tokens": [
+        "ড়"
+      ],
+      "has_unk": false
+    },
+    "ড় decomposed U+09A1+U+09BC": {
+      "tokens": [
+        "ড",
+        "##়"
+      ],
+      "has_unk": false
+    },
+    "ঢ় precomposed U+09DD": {
+      "tokens": [
+        "ঢ়"
+      ],
+      "has_unk": false
+    },
+    "nukta sign U+09BC": {
+      "tokens": [
+        "[UNK]"
+      ],
+      "has_unk": true
+    },
+    "word সময় (NFC)": {
+      "tokens": [
+        "সময়"
+      ],
+      "has_unk": false
+    },
+    "word বড় (NFC)": {
+      "tokens": [
+        "বড়"
+      ],
+      "has_unk": false
+    }
+  }
+}
