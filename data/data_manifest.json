@@ -1,0 +1,70 @@
+{
+  "train": {
+    "rows": 4567,
+    "md5": "c16e6da9fb535a17520fc2eb2bced8de",
+    "src_len": {
+      "mean_words": 3.91,
+      "median_words": 4.0,
+      "max_words": 14
+    },
+    "tgt_len": {
+      "mean_words": 3.92,
+      "median_words": 4.0,
+      "max_words": 14
+    }
+  },
+  "val": {
+    "rows": 645,
+    "md5": "7adc8288da4169482bf3797574fe009c",
+    "src_len": {
+      "mean_words": 5.25,
+      "median_words": 5.0,
+      "max_words": 14
+    },
+    "tgt_len": {
+      "mean_words": 5.25,
+      "median_words": 5.0,
+      "max_words": 14
+    }
+  },
+  "test": {
+    "rows": 650,
+    "md5": "abdd183f45c46a0b75ae382ad36ea516",
+    "src_len": {
+      "mean_words": 5.38,
+      "median_words": 5.0,
+      "max_words": 12
+    },
+    "tgt_len": {
+      "mean_words": 5.41,
+      "median_words": 5.0,
+      "max_words": 15
+    }
+  },
+  "seed": 42,
+  "split_ratio": "70/15/15, grouped by Bangla sentence (dictionary added to train only)",
+  "overlap_chittagonian": {
+    "train&val": 0,
+    "train&test": 0,
+    "val&test": 0
+  },
+  "overlap_bangla": {
+    "train&val": 0,
+    "train&test": 0,
+    "val&test": 0
+  },
+  "nfc_changed_cells": 4235,
+  "sources_found": {
+    "chatgaiyya": [
+      "Dataset_Chittagong_2.0.csv"
+    ],
+    "dictionary": [
+      "dictionary.csv"
+    ],
+    "ancholik": [],
+    "sentiment": [
+      "chattogram_sent.csv"
+    ]
+  },
+  "merged_rows_after_dedup": 4360
+}

@@ -1,0 +1,17 @@
+# Versions used for all model runs (recorded in results/internal_test/run_config_*.json)
+# Python 3.13, torch 2.11.0 (CUDA, Kaggle image) - install torch separately for your system
+transformers==5.20.2
+datasets==4.8.5
+evaluate==0.4.6
+accelerate==1.15.0
+sacrebleu==2.6.0
+rouge_score==0.1.2
+bert_score==0.3.13
+sentencepiece
+protobuf
+# data preparation, analysis scripts
+pandas
+numpy
+scikit-learn
+openpyxl
+matplotlib
