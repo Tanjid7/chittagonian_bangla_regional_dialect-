@@ -1,0 +1,31 @@
+Check,Rows
+Kothon rows as released,8009
+Missing / empty source or target,0
+Exact duplicate pairs inside Kothon (raw),1
+Duplicate Chittagonian sentences inside Kothon (NFC),12
+Chittagonian exact match with train (raw),2
+Parallel pair exact match with train (raw),0
+Chittagonian match with train (NFC),2
+Parallel pair match with train (NFC),0
+Standard Bangla match with train (NFC),1
+Chittagonian loose match with train,5
+Chittagonian exact match with val (raw),0
+Parallel pair exact match with val (raw),0
+Chittagonian match with val (NFC),0
+Parallel pair match with val (NFC),0
+Standard Bangla match with val (NFC),0
+Chittagonian loose match with val,0
+Chittagonian exact match with test (raw),0
+Parallel pair exact match with test (raw),0
+Chittagonian match with test (NFC),0
+Parallel pair match with test (NFC),0
+Standard Bangla match with test (NFC),0
+Chittagonian loose match with test,0
+"Rows overlapping our data on the Chittagonian side (NFC, any split)",2
+"Rows overlapping our data on the Bangla side (NFC, any split)",1
+REMOVED by rule 1_empty,0
+REMOVED by rule 2_duplicate_within_kothon,12
+REMOVED by rule 3_source_in_our_splits,2
+REMOVED by rule 4_target_in_our_splits,0
+REMOVED by rule 5_source_loose_match,2
+REMAINING overlap-free external test set,7993

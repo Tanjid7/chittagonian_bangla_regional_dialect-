@@ -1,0 +1,19 @@
+﻿measure,n,agreement_pct,kappa,ci95_low,ci95_high,note
+status (exact/ok/error/ref),400,95.0,0.919,0.871,0.962,
+outcome (error vs not),400,97.2,0.945,0.9,0.98,ref counted as not_error
+"status, excluding outputs identical to reference",253,92.1,0.793,0.683,0.898,
+"outcome, excluding outputs identical to reference",253,95.7,0.878,0.775,0.955,
+reference_wrong (yes/no),400,93.0,0.657,0.386,0.872,
+primary_category (both said error),189,88.4,0.843,0.776,0.906,
+primary_category collapsed to v5 6 codes,189,88.4,0.841,0.773,0.906,PRN->MOR; NEG/ORD/REP/HAL->OTH
+code OMI present (both said error),189,92.1,0.83,0.715,0.929,"A used 65, B used 74"
+code ADD present (both said error),189,97.4,0.431,-0.015,0.798,"A used 4, B used 5"
+code LEX present (both said error),189,91.5,0.824,0.738,0.898,"A used 75, B used 77"
+code MOR present (both said error),189,89.9,0.658,0.431,0.822,"A used 27, B used 40"
+code UNT present (both said error),189,98.4,0.927,0.786,1.0,"A used 25, B used 22"
+code PRN present (both said error),189,100.0,1.0,1.0,1.0,"A used 5, B used 5"
+code NEG present (both said error),189,98.9,0.828,0.491,1.0,"A used 5, B used 7"
+code ORD present (both said error),189,98.9,0.795,0.0,1.0,"A used 4, B used 6"
+code REP present (both said error),189,99.5,0.95,0.815,1.0,"A used 11, B used 10"
+code HAL present (both said error),189,95.8,0.186,-0.02,0.533,"A used 8, B used 2"
+code OTH present (both said error),189,98.9,0.0,0.0,0.0,"A used 2, B used 0"

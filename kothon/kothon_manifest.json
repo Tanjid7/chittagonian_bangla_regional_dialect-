@@ -1,0 +1,53 @@
+{
+  "source_file": "Chittagonian.xlsx",
+  "source_file_md5": "2d794810f6d17504d3d2b36d9c6b0ced",
+  "sheet": "Chittagonian_translated",
+  "columns_used": {
+    "source": "Chittagonian Dialect",
+    "target": "Standard Bangla"
+  },
+  "dataset_doi": "10.17632/2fv6vf9v2z.3 (version as downloaded - confirm on the Mendeley page)",
+  "rows_released": 8009,
+  "clean": {
+    "rows": 7993,
+    "md5": "ddaac5ae4ce4d30107ad15e9ec300a3c",
+    "src_len": {
+      "mean_words": 7.38,
+      "median_words": 6.0,
+      "max_words": 35
+    },
+    "tgt_len": {
+      "mean_words": 7.07,
+      "median_words": 6.0,
+      "max_words": 34
+    }
+  },
+  "full_nonempty": {
+    "rows": 8009,
+    "md5": "c20bc2d99df7de2c190a64a0408235ca"
+  },
+  "removed_by_rule": {
+    "2_duplicate_within_kothon": 12,
+    "5_source_loose_match": 2,
+    "3_source_in_our_splits": 2
+  },
+  "internal_splits_md5": {
+    "train": "c16e6da9fb535a17520fc2eb2bced8de",
+    "val": "7adc8288da4169482bf3797574fe009c",
+    "test": "abdd183f45c46a0b75ae382ad36ea516"
+  },
+  "unicode_profile": {
+    "Chittagonian Dialect": {
+      "rows_with_precomposed": 4179,
+      "rows_with_nukta_U+09BC": 360,
+      "rows_changed_by_NFC": 4179,
+      "rows_with_lead_trail_space": 87
+    },
+    "Standard Bangla": {
+      "rows_with_precomposed": 3948,
+      "rows_with_nukta_U+09BC": 242,
+      "rows_changed_by_NFC": 3948,
+      "rows_with_lead_trail_space": 31
+    }
+  }
+}

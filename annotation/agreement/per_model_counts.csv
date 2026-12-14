@@ -1,0 +1,9 @@
+﻿model,annotator,error,exact,ok,ref
+Bangla-BERT2BERT,A,88,10,1,1
+BanglaT5,A,21,56,17,6
+NLLB-200,A,27,52,14,7
+mT5-Small,A,55,31,10,4
+Bangla-BERT2BERT,B,87,10,2,1
+BanglaT5,B,23,56,15,6
+NLLB-200,B,30,52,11,7
+mT5-Small,B,58,31,6,5
