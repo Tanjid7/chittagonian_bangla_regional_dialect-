@@ -1,0 +1,7 @@
+{
+  "save_path": "/kaggle/working/Chittagonian_AI_Project/finetuned_v7/BanglaT5_seed42_retrain",
+  "seed": 42,
+  "files_sha256": {
+    "model.safetensors": "8d60954c1669499995727109d83a61419c8b81e76c4f2c02958a2d3f9766233d"
+  }
+}

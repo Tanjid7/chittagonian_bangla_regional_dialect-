@@ -1,0 +1,7 @@
+{
+  "save_path": "/kaggle/working/Chittagonian_AI_Project/finetuned_v7/NLLB-200_seed42_retrain",
+  "seed": 42,
+  "files_sha256": {
+    "model.safetensors": "ffbeca8a7ad6df7b7592435e4c0291123703acd605bc4d92911a1ee05ea94ffd"
+  }
+}

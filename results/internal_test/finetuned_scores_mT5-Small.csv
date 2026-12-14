@@ -1,0 +1,2 @@
+Model,State,BLEU,ROUGE-L,chrF,BERTScore (F1),n_test,n_failed
+mT5-Small,Fine-Tuned,50.85,76.21,74.58,97.24,650,0

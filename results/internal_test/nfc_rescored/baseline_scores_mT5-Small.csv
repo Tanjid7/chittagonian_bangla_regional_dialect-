@@ -1,0 +1,2 @@
+Model,State,BLEU,ROUGE-L,chrF,BERTScore (F1),n_test,n_failed
+mT5-Small,Zero-Shot,0.01,0.06,0.12,74.07,650,0

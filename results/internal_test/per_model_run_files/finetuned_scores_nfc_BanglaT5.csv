@@ -1,0 +1,2 @@
+Model,State,Seed,BLEU,ROUGE-L,chrF,BERTScore (F1),Exact match (%),n_test,n_failed
+BanglaT5,Fine-Tuned,42,77.94,90.15,88.86,98.21,61.38,650,0

@@ -1,0 +1,2 @@
+Model,State,BLEU,ROUGE-L,chrF,BERTScore (F1),Exact match (%),n_test,n_failed
+BanglaT5,Zero-Shot,0.06,2.07,6.41,,0.0,650,0

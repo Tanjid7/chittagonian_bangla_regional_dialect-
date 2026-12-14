@@ -1,0 +1,13 @@
+{
+  "Model": "BanglaT5",
+  "Run": "seed42_retrain",
+  "checkpoint": "/kaggle/input/notebooks/tanjid07/bangla-t5-final/Chittagonian_AI_Project/finetuned_v7/BanglaT5_seed42_retrain",
+  "sha256_match": true,
+  "identical_lines_%": 100.0,
+  "verdict": "VERIFIED",
+  "n_failed": 0,
+  "identical_to_paper_preds_%": null,
+  "internal BLEU (NFC)": 77.94,
+  "internal chrF (NFC)": 88.86,
+  "internal exact match (%)": 61.38
+}

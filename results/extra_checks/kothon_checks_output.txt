@@ -1,0 +1,18 @@
+same rows/order True True 7993
+BanglaT5 BLEU 35.36 chrF 67.61 exact 0.83 empty 0 output==source 25
+NLLB-200 BLEU 29.42 chrF 64.00 exact 1.50 empty 0 output==source 23
+copy BLEU 17.82 chrF 54.63
+identical outputs T5=NLLB 693
+src==ref rows 91
+src mean 7.38 median 6 max 35 ref mean 7.07
+rows >14 words (internal train max): 633  >12 (test max): 984
+1-3 n=1214 | BanglaT5 BLEU 17.6 chrF 56.1 | NLLB-200 BLEU 19.0 chrF 51.2
+4-5 n=2165 | BanglaT5 BLEU 23.6 chrF 63.0 | NLLB-200 BLEU 17.8 chrF 56.2
+6-7 n=1649 | BanglaT5 BLEU 30.5 chrF 66.3 | NLLB-200 BLEU 24.2 chrF 60.4
+8-10 n=1465 | BanglaT5 BLEU 34.3 chrF 67.9 | NLLB-200 BLEU 26.7 chrF 62.6
+11-14 n=867 | BanglaT5 BLEU 39.3 chrF 70.0 | NLLB-200 BLEU 32.9 chrF 66.7
+15-99 n=633 | BanglaT5 BLEU 42.3 chrF 71.5 | NLLB-200 BLEU 39.2 chrF 72.9
+BanglaT5 hyp words 55305 ref words 56549 ratio 0.978 shorter sents 1087
+NLLB-200 hyp words 57455 ref words 56549 ratio 1.016 shorter sents 698
+kothon refs raw with precomposed 3943 changed by NFC 3943
+sentence chrF wins T5/NLLB/tie [4427, 2811, 755]

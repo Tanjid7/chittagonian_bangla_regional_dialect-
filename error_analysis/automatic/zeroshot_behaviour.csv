@@ -1,0 +1,5 @@
+model,empty,identical_to_source,has_extra_id,distinct_outputs,most_common_output,most_common_count,mean_words,non_bangla_script_outputs
+NLLB-200,0,7,0,644,"সালমানের মা ঠিক আছে, খুব বেশি ঝামেলা করবেন না।",2,5.92,0
+BanglaT5,3,0,0,641,।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।।,7,24.08,8
+mT5-Small,0,0,650,9,<extra_id_0>,642,1.1,643
+Bangla-BERT2BERT,601,0,0,15,,601,4.56,18

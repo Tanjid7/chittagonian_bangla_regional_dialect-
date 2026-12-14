@@ -1,0 +1,7 @@
+train: 3065 sentence pairs + 1502 dictionary entries
+val: 80.6% of tokens in dictionary (99.7% of sentences); dictionary-only 86 tokens (2.5%), 74 sentences (11.5%)
+test: 79.3% of tokens in dictionary (99.5% of sentences); dictionary-only 86 tokens (2.5%), 79 sentences (12.2%)
+BanglaT5          exact match: with dictionary-only word 44.3% (n=79), others 63.7%
+NLLB-200          exact match: with dictionary-only word 46.8% (n=79), others 65.1%
+mT5-Small         exact match: with dictionary-only word 30.4% (n=79), others 48.9%
+Bangla-BERT2BERT  exact match: with dictionary-only word 12.7% (n=79), others 23.3%

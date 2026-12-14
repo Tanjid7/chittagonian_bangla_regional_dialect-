@@ -1,0 +1,2 @@
+Test set,Model,Run,n,n_failed,BLEU (NFC),ROUGE-L (NFC),chrF (NFC),BERTScore (F1) (NFC),Exact match (%) (NFC),BLEU (raw),ROUGE-L (raw),chrF (raw),BERTScore (F1) (raw),src_over_64_tok,refs_over_64_tok,outputs_at_64_tok,minutes,checkpoint_verdict
+kothon_clean,NLLB-200,seed42_retrain,7993,0,29.42,48.09,64.0,92.47,1.5,22.74,42.9,59.11,92.47,40,8,19,14.8,VERIFIED

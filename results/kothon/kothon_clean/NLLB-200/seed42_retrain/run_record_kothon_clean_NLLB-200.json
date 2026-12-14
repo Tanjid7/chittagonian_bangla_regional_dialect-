@@ -1,0 +1,91 @@
+{
+  "Test set": "kothon_clean",
+  "Model": "NLLB-200",
+  "Run": "seed42_retrain",
+  "n": 7993,
+  "n_failed": 0,
+  "BLEU (NFC)": 29.42,
+  "ROUGE-L (NFC)": 48.09,
+  "chrF (NFC)": 64.0,
+  "BERTScore (F1) (NFC)": 92.47,
+  "Exact match (%) (NFC)": 1.5,
+  "BLEU (raw)": 22.74,
+  "ROUGE-L (raw)": 42.9,
+  "chrF (raw)": 59.11,
+  "BERTScore (F1) (raw)": 92.47,
+  "src_over_64_tok": 40,
+  "refs_over_64_tok": 8,
+  "outputs_at_64_tok": 19,
+  "minutes": 14.8,
+  "checkpoint_verdict": "VERIFIED",
+  "metric_signatures": {
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+    "bertscore_hash": "xlm-roberta-base_L9_no-idf_version=0.3.12(hug_trans=5.20.2)"
+  },
+  "checkpoint": "/kaggle/input/notebooks/tanjid07/nlbb-200/Chittagonian_AI_Project/finetuned_v7/NLLB-200_seed42_retrain",
+  "decoding": {
+    "num_beams": 4,
+    "max_length": 64,
+    "do_sample": false,
+    "length_penalty": 1.0
+  },
+  "kothon_manifest": {
+    "source_file": "Chittagonian.xlsx",
+    "source_file_md5": "2d794810f6d17504d3d2b36d9c6b0ced",
+    "sheet": "Chittagonian_translated",
+    "columns_used": {
+      "source": "Chittagonian Dialect",
+      "target": "Standard Bangla"
+    },
+    "dataset_doi": "10.17632/2fv6vf9v2z.3 (version as downloaded - confirm on the Mendeley page)",
+    "rows_released": 8009,
+    "clean": {
+      "rows": 7993,
+      "md5": "ddaac5ae4ce4d30107ad15e9ec300a3c",
+      "src_len": {
+        "mean_words": 7.38,
+        "median_words": 6.0,
+        "max_words": 35
+      },
+      "tgt_len": {
+        "mean_words": 7.07,
+        "median_words": 6.0,
+        "max_words": 34
+      }
+    },
+    "full_nonempty": {
+      "rows": 8009,
+      "md5": "c20bc2d99df7de2c190a64a0408235ca"
+    },
+    "removed_by_rule": {
+      "2_duplicate_within_kothon": 12,
+      "5_source_loose_match": 2,
+      "3_source_in_our_splits": 2
+    },
+    "internal_splits_md5": {
+      "train": "c16e6da9fb535a17520fc2eb2bced8de",
+      "val": "7adc8288da4169482bf3797574fe009c",
+      "test": "abdd183f45c46a0b75ae382ad36ea516"
+    },
+    "unicode_profile": {
+      "Chittagonian Dialect": {
+        "rows_with_precomposed": 4179,
+        "rows_with_nukta_U+09BC": 360,
+        "rows_changed_by_NFC": 4179,
+        "rows_with_lead_trail_space": 87
+      },
+      "Standard Bangla": {
+        "rows_with_precomposed": 3948,
+        "rows_with_nukta_U+09BC": 242,
+        "rows_changed_by_NFC": 3948,
+        "rows_with_lead_trail_space": 31
+      }
+    }
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "gpu": "Tesla T4"
+}

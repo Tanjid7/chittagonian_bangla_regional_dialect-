@@ -1,0 +1,2 @@
+Model,State,BLEU,ROUGE-L,chrF,BERTScore (F1),n_test,n_failed
+NLLB-200,Fine-Tuned,59.54,80.73,80.74,98.33,650,0

@@ -1,0 +1,129 @@
+{
+  "model_name": "BanglaT5",
+  "config": {
+    "model_id": "csebuetnlp/banglat5",
+    "type": "seq2seq",
+    "task_prefix": "",
+    "eval_bs": 8,
+    "color": "#8e44ad"
+  },
+  "hyperparameters": {
+    "lr": 0.0002,
+    "warmup_ratio": 0.0,
+    "bs": 8,
+    "ga": 1,
+    "ckpt": false,
+    "fp16": false,
+    "epochs": 10,
+    "patience": 3
+  },
+  "decoding": {
+    "num_beams": 4,
+    "max_length": 64,
+    "do_sample": false,
+    "length_penalty": 1.0
+  },
+  "seed": 42,
+  "tokenizer_kwargs": {},
+  "tokenizer_report": {
+    "unk_rate_%": 0.0,
+    "roundtrip_exact_%": 99.8,
+    "refs_over_max_len_%": 0.0
+  },
+  "data": {
+    "train": {
+      "rows": 4567,
+      "md5": "c16e6da9fb535a17520fc2eb2bced8de",
+      "src_len": {
+        "mean_words": 3.91,
+        "median_words": 4.0,
+        "max_words": 14
+      },
+      "tgt_len": {
+        "mean_words": 3.92,
+        "median_words": 4.0,
+        "max_words": 14
+      }
+    },
+    "val": {
+      "rows": 645,
+      "md5": "7adc8288da4169482bf3797574fe009c",
+      "src_len": {
+        "mean_words": 5.25,
+        "median_words": 5.0,
+        "max_words": 14
+      },
+      "tgt_len": {
+        "mean_words": 5.25,
+        "median_words": 5.0,
+        "max_words": 14
+      }
+    },
+    "test": {
+      "rows": 650,
+      "md5": "abdd183f45c46a0b75ae382ad36ea516",
+      "src_len": {
+        "mean_words": 5.38,
+        "median_words": 5.0,
+        "max_words": 12
+      },
+      "tgt_len": {
+        "mean_words": 5.41,
+        "median_words": 5.0,
+        "max_words": 15
+      }
+    }
+  },
+  "best_epoch": 6,
+  "epochs_run": 9,
+  "train_minutes": 25.7,
+  "metric_signatures": {
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+    "bertscore_hash": "xlm-roberta-base_L9_no-idf_version=0.3.12(hug_trans=5.20.2)"
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "evaluate": "0.4.6",
+    "sacrebleu": "2.6.0",
+    "rouge_score": "0.1.2",
+    "bert_score": "0.3.13",
+    "accelerate": "1.15.0"
+  },
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "protocol_version": "v7",
+  "run_tag": "seed42_retrain",
+  "best_model_checkpoint": "/kaggle/working/ckpt_BanglaT5_seed42_retrain/checkpoint-3426",
+  "checkpoint_path": "/kaggle/working/Chittagonian_AI_Project/finetuned_v7/BanglaT5_seed42_retrain",
+  "checkpoint_sha256": {
+    "model.safetensors": "8d60954c1669499995727109d83a61419c8b81e76c4f2c02958a2d3f9766233d"
+  },
+  "finetuned_scores_raw": {
+    "BLEU": 58.95,
+    "ROUGE-L": 80.42,
+    "chrF": 79.73,
+    "BERTScore (F1)": 98.21
+  },
+  "finetuned_scores_nfc": {
+    "BLEU": 77.94,
+    "ROUGE-L": 90.15,
+    "chrF": 88.86,
+    "BERTScore (F1)": 98.21,
+    "Exact match (%)": 61.38
+  },
+  "determinism": {
+    "transformers_set_seed": 42,
+    "trainer_seed": 42,
+    "trainer_data_seed": 42,
+    "full_determinism": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "note": "Same as the paper's run: GPU kernels are not forced to be deterministic."
+  },
+  "platform": "kaggle",
+  "started_at": "2026-12-12 15:17:15",
+  "finished_at": "2026-12-12 15:45:57"
+}

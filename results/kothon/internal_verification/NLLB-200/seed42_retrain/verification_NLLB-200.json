@@ -1,0 +1,13 @@
+{
+  "Model": "NLLB-200",
+  "Run": "seed42_retrain",
+  "checkpoint": "/kaggle/input/notebooks/tanjid07/nlbb-200/Chittagonian_AI_Project/finetuned_v7/NLLB-200_seed42_retrain",
+  "sha256_match": true,
+  "identical_lines_%": 100.0,
+  "verdict": "VERIFIED",
+  "n_failed": 0,
+  "identical_to_paper_preds_%": null,
+  "internal BLEU (NFC)": 79.32,
+  "internal chrF (NFC)": 90.17,
+  "internal exact match (%)": 62.92
+}

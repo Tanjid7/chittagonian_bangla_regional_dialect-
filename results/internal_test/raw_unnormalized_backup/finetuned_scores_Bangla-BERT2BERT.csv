@@ -1,0 +1,2 @@
+Model,State,BLEU,ROUGE-L,chrF,BERTScore (F1),n_test,n_failed
+Bangla-BERT2BERT,Fine-Tuned,43.55,74.86,60.61,94.62,650,0

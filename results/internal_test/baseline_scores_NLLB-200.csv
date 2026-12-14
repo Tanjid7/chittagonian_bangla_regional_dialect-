@@ -1,0 +1,2 @@
+Model,State,BLEU,ROUGE-L,chrF,BERTScore (F1),n_test,n_failed
+NLLB-200,Zero-Shot,2.49,19.2,26.18,86.44,650,0

@@ -1,0 +1,2 @@
+Model,State,BLEU,ROUGE-L,chrF,BERTScore (F1),Exact match (%),n_test,n_failed
+NLLB-200,Zero-Shot,2.74,21.06,28.33,86.44,0.0,650,0

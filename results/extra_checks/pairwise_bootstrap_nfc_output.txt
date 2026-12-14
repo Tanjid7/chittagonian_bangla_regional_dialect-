@@ -1,0 +1,21 @@
+BanglaT5          BLEU  77.94 | exact match  61.4%
+NLLB-200          BLEU  79.32 | exact match  62.9%
+mT5-Small         BLEU  66.71 | exact match  46.6%
+Bangla-BERT2BERT  BLEU  43.76 | exact match  22.0%
+Copy-Source       BLEU   4.00 | chrF  32.18
+Test source: mean 5.38 words, median 5, min 2, max 12
+Test reference: mean 5.41 words, median 5, min 2, max 15
+
+Paired bootstrap, A vs B
+BanglaT5   vs NLLB-200          BLEU mean diff  -1.37  95% CI of diff [ -3.36,   0.57]  p one-sided = 0.9041  p two-sided = 0.1938
+BanglaT5   vs NLLB-200          chrF mean diff  -1.31  95% CI of diff [ -2.41,  -0.33]  p one-sided = 0.9940  p two-sided = 0.0140
+BanglaT5   vs mT5-Small         BLEU mean diff  11.20  95% CI of diff [  8.94,  13.81]  p one-sided = 0.0010  p two-sided = 0.0020
+BanglaT5   vs mT5-Small         chrF mean diff   6.20  95% CI of diff [  4.88,   7.48]  p one-sided = 0.0010  p two-sided = 0.0020
+BanglaT5   vs Bangla-BERT2BERT  BLEU mean diff  34.21  95% CI of diff [ 31.26,  37.40]  p one-sided = 0.0010  p two-sided = 0.0020
+BanglaT5   vs Bangla-BERT2BERT  chrF mean diff  29.70  95% CI of diff [ 27.62,  31.89]  p one-sided = 0.0010  p two-sided = 0.0020
+NLLB-200   vs mT5-Small         BLEU mean diff  12.57  95% CI of diff [ 10.12,  15.33]  p one-sided = 0.0010  p two-sided = 0.0020
+NLLB-200   vs mT5-Small         chrF mean diff   7.52  95% CI of diff [  6.16,   8.94]  p one-sided = 0.0010  p two-sided = 0.0020
+NLLB-200   vs Bangla-BERT2BERT  BLEU mean diff  35.58  95% CI of diff [ 32.54,  38.75]  p one-sided = 0.0010  p two-sided = 0.0020
+NLLB-200   vs Bangla-BERT2BERT  chrF mean diff  31.01  95% CI of diff [ 28.96,  33.17]  p one-sided = 0.0010  p two-sided = 0.0020
+mT5-Small  vs Bangla-BERT2BERT  BLEU mean diff  23.00  95% CI of diff [ 19.51,  26.41]  p one-sided = 0.0010  p two-sided = 0.0020
+mT5-Small  vs Bangla-BERT2BERT  chrF mean diff  23.50  95% CI of diff [ 21.04,  25.91]  p one-sided = 0.0010  p two-sided = 0.0020

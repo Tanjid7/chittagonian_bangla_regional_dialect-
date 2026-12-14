@@ -1,0 +1,100 @@
+{
+  "model_name": "Bangla-BERT2BERT",
+  "config": {
+    "model_id": "sagorsarker/bangla-bert-base",
+    "type": "bert2bert",
+    "tie_weights": false,
+    "eval_bs": 8,
+    "color": "#e67e22"
+  },
+  "hyperparameters": {
+    "lr": 5e-05,
+    "warmup_ratio": 0.1,
+    "bs": 8,
+    "ga": 1,
+    "ckpt": false,
+    "fp16": false,
+    "epochs": 10,
+    "patience": 3
+  },
+  "decoding": {
+    "num_beams": 4,
+    "max_length": 64,
+    "do_sample": false,
+    "length_penalty": 1.0
+  },
+  "seed": 42,
+  "tokenizer_kwargs": {
+    "do_lower_case": false,
+    "strip_accents": false
+  },
+  "tokenizer_report": {
+    "unk_rate_%": 7.04,
+    "roundtrip_exact_%": 54.8,
+    "refs_over_max_len_%": 0.0
+  },
+  "data": {
+    "train": {
+      "rows": 4567,
+      "md5": "c16e6da9fb535a17520fc2eb2bced8de",
+      "src_len": {
+        "mean_words": 3.91,
+        "median_words": 4.0,
+        "max_words": 14
+      },
+      "tgt_len": {
+        "mean_words": 3.92,
+        "median_words": 4.0,
+        "max_words": 14
+      }
+    },
+    "val": {
+      "rows": 645,
+      "md5": "7adc8288da4169482bf3797574fe009c",
+      "src_len": {
+        "mean_words": 5.25,
+        "median_words": 5.0,
+        "max_words": 14
+      },
+      "tgt_len": {
+        "mean_words": 5.25,
+        "median_words": 5.0,
+        "max_words": 14
+      }
+    },
+    "test": {
+      "rows": 650,
+      "md5": "abdd183f45c46a0b75ae382ad36ea516",
+      "src_len": {
+        "mean_words": 5.38,
+        "median_words": 5.0,
+        "max_words": 12
+      },
+      "tgt_len": {
+        "mean_words": 5.41,
+        "median_words": 5.0,
+        "max_words": 15
+      }
+    }
+  },
+  "best_epoch": 7,
+  "epochs_run": 10,
+  "train_minutes": 33.0,
+  "metric_signatures": {
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+    "bertscore_hash": "xlm-roberta-base_L9_no-idf_version=0.3.12(hug_trans=5.20.2)"
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "evaluate": "0.4.6",
+    "sacrebleu": "2.6.0",
+    "rouge_score": "0.1.2",
+    "bert_score": "0.3.13",
+    "accelerate": "1.15.0"
+  },
+  "gpu": "Tesla T4",
+  "python": "3.13.16"
+}

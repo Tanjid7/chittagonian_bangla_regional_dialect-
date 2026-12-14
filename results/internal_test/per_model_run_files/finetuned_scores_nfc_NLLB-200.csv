@@ -1,0 +1,2 @@
+Model,State,Seed,BLEU,ROUGE-L,chrF,BERTScore (F1),Exact match (%),n_test,n_failed
+NLLB-200,Fine-Tuned,42,79.32,90.38,90.17,98.33,62.92,650,0

@@ -1,0 +1,18 @@
+\begin{table}
+\caption{Chittagonian -> Standard Bangla test-set results (beam=4, max length 64).}
+\label{tab:results}
+\begin{tabular}{llrrrr}
+\toprule
+Model & State & BLEU & ROUGE-L & chrF & BERTScore (F1) \\
+\midrule
+mT5-Small & Zero-Shot & 0.01 & 0.06 & 0.12 & 74.07 \\
+mT5-Small & Fine-Tuned & 66.71 & 84.74 & 82.65 & 97.24 \\
+BanglaT5 & Zero-Shot & 0.06 & 2.09 & 6.41 & NaN \\
+BanglaT5 & Fine-Tuned & 77.94 & 90.14 & 88.86 & 98.21 \\
+NLLB-200 & Zero-Shot & 2.74 & 20.94 & 28.33 & 86.44 \\
+NLLB-200 & Fine-Tuned & 79.32 & 90.39 & 90.17 & 98.33 \\
+Bangla-BERT2BERT & Zero-Shot & 0.00 & 0.00 & 0.26 & NaN \\
+Bangla-BERT2BERT & Fine-Tuned & 43.76 & 74.97 & 59.16 & 94.62 \\
+\bottomrule
+\end{tabular}
+\end{table}
