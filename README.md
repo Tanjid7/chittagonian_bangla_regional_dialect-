@@ -59,7 +59,7 @@ Scores are much lower on Kothon because its sentences are longer (mean 7.4 vs 5.
 
 ```
 data/                 frozen train / val / test split + data_manifest.json (MD5 fingerprints)
-notebooks/            Kaggle notebooks, run in this order: 00 → 01-04 → 99 ; then 05 → 06
+notebooks/            Kaggle notebooks, run in this order: 00 → 01-04 → 99 ; then 05 → 06 ; 07 = CPU tokenizer check
 results/
   internal_test/      predictions (preds_*.csv), scores, loss histories, run_config_*.json, charts
     nfc_rescored/     scores after NFC normalisation (the numbers above) + raw-vs-NFC comparison
@@ -82,6 +82,7 @@ scripts/              helper scripts (rebuild the split, all-pairs bootstrap, di
 | `99_aggregate_results` | Collects all result files, re-scores everything after NFC normalisation, bootstrap CIs, significance tests, charts, LaTeX table. | No |
 | `05_kothon_prep` | Loads Kothon, removes rows that overlap with our data (5 fixed rules), writes `kothon_clean.csv`. | No |
 | `06_kothon_eval` | Re-loads the fine-tuned BanglaT5 and NLLB-200 checkpoints, verifies them, translates Kothon, scores it. | Yes |
+| `07_tokenizer_diagnostic_cpu` | Post-hoc check of the Bangla-BERT2BERT tokenizer setting on all training and validation inputs and targets (no training). Output: `tokenizer_diagnostic_trainval.json` in the repository root. | No |
 
 ---
 
@@ -115,7 +116,7 @@ Columns: `standard_bangla`, `chittagonian`. The text is stored **as released** (
 ## 4. External test set: Kothon
 
 > Faisal, M. A., Sadaf, F., Chowdhury, D., Azrof, H. M., & Tanmay, M. P. *Kothon: A Large-Scale Dataset for Machine Translation of the Chittagonian and Sylheti Dialects into Standard Bangla.* Mendeley Data, version 4 (8 May 2026), DOI [10.17632/2fv6vf9v2z.4](https://doi.org/10.17632/2fv6vf9v2z.4). Licence: CC BY 4.0.
-> Data article: *Data in Brief* 66, 112789 (2026), DOI [10.1016/j.dib.2026.112789](https://doi.org/10.1016/j.dib.2026.112789).
+> Data article: *Data in Brief*, article 112789 (2026), DOI [10.1016/j.dib.2026.112789](https://doi.org/10.1016/j.dib.2026.112789).
 
 We used only `Chittagonian.xlsx` (sheet `Chittagonian_translated`; columns `Chittagonian Dialect` → `Standard Bangla`). Kothon was **never used for training or model selection**.
 
@@ -140,15 +141,22 @@ Two **native Chittagonian speakers** independently labelled the same **400 outpu
 | `annotation/scripts/compute_kappa.py` | re-computes everything in `agreement/` |
 | `error_analysis/scripts/sample.py` | how the 100 sentences were sampled (seed 42, from the 551 sentences where not all models are exactly right) |
 
-Agreement (95% CI from a bootstrap over the 100 sentences):
+Agreement (95% CI from a bootstrap over the 100 sentences, 2,000 resamples, seed 42). The labels are the annotators' **original, unadjudicated** labels.
 
 | Measure | Items | Agreement | Cohen's kappa [95% CI] |
 |---|---|---|---|
 | Status (exact / ok / error / reference wrong) | 400 | 95.0% | 0.92 [0.87, 0.96] |
-| Status, without the 147 outputs identical to the reference | 253 | 92.1% | 0.79 [0.68, 0.90] |
+| Status, without the 149 outputs identical to the reference apart from spacing* | 251 | 92.0% | 0.79 [0.68, 0.89] |
+| "Reference wrong" flag (yes/no) | 400 | 93.0% | 0.66 [0.39, 0.87] |
 | Primary error type (both said "error") | 189 | 88.4% | 0.84 [0.78, 0.91] |
 
-**Not done yet:** the 58 items where the annotators disagree (`annotation/agreement/disagreements_for_adjudication.csv`) have **not been adjudicated**. Counts per model are therefore reported for each annotator separately (`per_model_counts.csv`).
+\* 147 outputs are identical to the reference character for character and 2 more differ only by a space (items 175 and 306). The guidelines count all 149 as *exact*, and both annotators labelled exactly these 149 as exact. They are left out of the second row because they make agreement look higher.
+
+Error codes are **multi-label** (one output can have several codes), so each code is scored separately as present/absent over all 400 outputs (per-code kappa in `agreement_summary.csv`; e.g. OMI 0.87, LEX 0.86, UNT 0.93, MOR 0.62, HAL 0.19). On the 189 outputs both called errors, the full code sets are identical for 77.8% (mean Jaccard 0.84).
+
+The annotators flagged a wrong reference in 10 (A) and 13 (B) of the 100 sentences: 8 sentences by both, 15 by at least one.
+
+**No adjudication.** The annotators disagree on **73** of the 400 outputs in at least one of: status, set of error codes, primary code or "reference wrong" flag (20 of them on status). These are listed in `annotation/agreement/disagreements_for_adjudication.csv` and were **not adjudicated**. (An earlier version of this README said 58; that count ignored differences in secondary error codes.) Counts per model are therefore reported for each annotator separately (`per_model_counts.csv`).
 
 The automatic error analysis of all 650 test sentences (length groups, omissions/additions, copied dialect words, zero-shot behaviour) is in `error_analysis/automatic/`; re-create it with `python error_analysis/scripts/auto.py <output_folder>/`.
 
@@ -193,8 +201,8 @@ GPU kernels were not forced to be deterministic, so a re-run can differ slightly
 - **File names ending in `_v5`** (`all_results_v5.csv`, `significance_v5.csv`, `results_table_v5.tex`) are only the names the notebooks use. The content is the final run on the split above.
 - **`significance_v5.csv` gives one-sided p-values** (notebook 99). The two-sided values in section 1 come from `scripts/pairwise_bootstrap_nfc.py`, which uses the same resamples.
 - **Zero-shot BERTScore is empty for BanglaT5 and Bangla-BERT2BERT.** Their zero-shot outputs are mostly empty or broken text, and BERTScore could not be computed on them, so the cell is left blank (never filled in by hand).
-- **Bangla-BERT2BERT tokenizer** cannot represent part of the text (7.0% unknown tokens, only 54.8% of references survive a tokenize/detokenize round trip; `run_config_Bangla-BERT2BERT.json`). This explains part of its low score.
-- **Training platform** is recorded as Kaggle in the run files of BanglaT5 and NLLB-200; the mT5-Small and Bangla-BERT2BERT run files do not record it.
+- **Bangla-BERT2BERT tokenizer** (setting used: no lower-casing, accents kept) gives 7.0% unknown tokens on the first 500 test inputs, and only 54.8% of them survive a tokenize/detokenize round trip (`run_config_Bangla-BERT2BERT.json`). The setting was first chosen on these test inputs; notebook `07` shows the same setting is chosen on training and validation data (`tokenizer_diagnostic_trainval.json`). The probe in `07` shows that the nukta letters য়/ড়/ঢ় are **not** turned into unknown tokens; the unknown tokens come from words containing the virama (্). So the tokenizer does not explain the model's low recall of nukta words; that cause is still open.
+- **Training platform:** all four models were trained on Kaggle (one T4 GPU). The run files of BanglaT5 and NLLB-200 record this; for mT5-Small and Bangla-BERT2BERT the run files record only the GPU type, and the platform is confirmed by the authors.
 - **No model weights** are included (they are large). The SHA-256 hashes of the BanglaT5 and NLLB-200 checkpoints are in `results/internal_test/run_config_*.json`.
 - Some run files contain the Kaggle paths where we stored checkpoints. They are only records; you need your own paths.
 

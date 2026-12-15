@@ -17,6 +17,6 @@ Model outputs, scores and the human annotations (labels and notes) were made by 
 The original releases are **not** copied here. Download them from their Mendeley Data pages:
 - ChatgaiyyaAlap: https://doi.org/10.17632/wtms9xbkkw.1
 - Chattogram sent: https://doi.org/10.17632/k6hts2ktxw.1
-- Kothon: https://doi.org/10.17632/2fv6vf9v2z.4 (data article: Data in Brief 66, 112789, 2026, https://doi.org/10.1016/j.dib.2026.112789)
+- Kothon: https://doi.org/10.17632/2fv6vf9v2z.4 (data article: Data in Brief, article 112789, 2026, https://doi.org/10.1016/j.dib.2026.112789)
 
 The pre-trained models (mT5, BanglaT5, NLLB-200, Bangla-BERT) have their own licences; see their Hugging Face model cards.
