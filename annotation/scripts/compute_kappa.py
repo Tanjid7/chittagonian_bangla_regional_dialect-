@@ -3,10 +3,12 @@
 #   python scripts/compute_kappa.py annotator_A.csv annotator_B.csv
 # Files may be .xlsx or .csv. model_key.csv is read from annotation/. Results are written to annotation/agreement/.
 # Writes: agreement_summary.csv, disagreements_for_adjudication.csv, per_model_counts.csv (next to the key).
+# v9 (14 Dec 2026): exclusion = identical ignoring spaces (149); per-code kappa over all 400 outputs;
+# disagreement list also counts different code sets (73 items, was 58).
 # Needs only pandas + numpy (+ openpyxl for .xlsx). Kappa is computed here directly (same formula as
 # sklearn.metrics.cohen_kappa_score). 95% CIs: bootstrap over the 100 SOURCE SENTENCES (each sentence's
 # 4 outputs are resampled together, because they are not independent), 2000 resamples, seed 42.
-import sys, os, re
+import sys, os, re, unicodedata
 import numpy as np, pandas as pd
 
 STATUS = {"exact", "ok", "error", "ref"}
@@ -78,7 +80,13 @@ def main(pa, pb):
     A, B = A.loc[key.index], B.loc[key.index]
     pa_, pb_ = check(A, "Annotator A"), check(B, "Annotator B")
     g = key.sample_id.values
-    triv = key.output_equals_reference_NFC.astype(str).str.lower().eq("true").values
+    # Outputs identical to the reference apart from spacing (NFC, all whitespace removed). This is the
+    # guideline definition of "exact": 149 outputs (147 identical character for character + 2 that differ
+    # only by a space, items 175 and 306); both annotators labelled exactly these 149 as exact.
+    sq = lambda t: re.sub(r"\s+", "", unicodedata.normalize("NFC", t))
+    triv = np.array([sq(p) == sq(r) for p, r in zip(A.prediction, A.reference)])
+    print(f"outputs identical to reference: {int(key.output_equals_reference_NFC.astype(str).str.lower().eq('true').sum())} "
+          f"character for character, {int(triv.sum())} ignoring spaces (excluded below)")
     oc = lambda s: np.where(s == "error", "error", "not_error")   # exact/ok/ref -> not_error
     rows = []
     def add(name, a, b, grp, note=""):
@@ -89,32 +97,44 @@ def main(pa, pb):
     add("status (exact/ok/error/ref)", A.status, B.status, g)
     add("outcome (error vs not)", oc(A.status), oc(B.status), g, "ref counted as not_error")
     m = ~triv
-    add("status, excluding outputs identical to reference", A.status[m], B.status[m], g[m])
-    add("outcome, excluding outputs identical to reference", oc(A.status)[m], oc(B.status)[m], g[m])
+    add("status, excluding outputs identical to reference (ignoring spaces)", A.status[m], B.status[m], g[m])
+    add("outcome, excluding outputs identical to reference (ignoring spaces)", oc(A.status)[m], oc(B.status)[m], g[m])
     add("reference_wrong (yes/no)", A.reference_wrong, B.reference_wrong, g)
     both = (A.status == "error").values & (B.status == "error").values
     PA, PB = primary(A), primary(B)
     add("primary_category (both said error)", PA[both], PB[both], g[both])
     add("primary_category collapsed to v5 6 codes", PA[both].replace(TO_V5), PB[both].replace(TO_V5), g[both],
         "PRN->MOR; NEG/ORD/REP/HAL->OTH")
-    for c in CODES:  # presence of each code, on items both annotators called error
-        ha = A.categories[both].map(lambda s: c in s.split("+")); hb = B.categories[both].map(lambda s: c in s.split("+"))
-        if ha.any() or hb.any():
-            add(f"code {c} present (both said error)", ha.astype(int), hb.astype(int), g[both],
-                f"A used {int(ha.sum())}, B used {int(hb.sum())}")
+    # Error codes are multi-label (an output can have several), so each code is scored separately as
+    # present/absent over ALL 400 outputs (as in the paper). Code sets are also compared directly.
+    for c in CODES:
+        ha = A.categories.map(lambda s: c in s.split("+")); hb = B.categories.map(lambda s: c in s.split("+"))
+        add(f"code {c} present (all outputs)", ha.astype(int), hb.astype(int), g,
+            f"A used {int(ha.sum())}, B used {int(hb.sum())}")
+    setA = A.categories.map(lambda s: frozenset(x for x in s.split("+") if x))
+    setB = B.categories.map(lambda s: frozenset(x for x in s.split("+") if x))
+    jac = [len(a & b) / len(a | b) for a, b in zip(setA[both], setB[both])]
+    rows.append(dict(measure="identical code set (both said error)", n=int(both.sum()),
+                     agreement_pct=round(100 * float(np.mean([a == b for a, b in zip(setA[both], setB[both])])), 1),
+                     kappa=np.nan, ci95_low=np.nan, ci95_high=np.nan, note=f"mean Jaccard {np.mean(jac):.3f}"))
     res = pd.DataFrame(rows)
     pd.set_option("display.width", 200); pd.set_option("display.max_columns", 20)
     print("\n", res.to_string(index=False))
     res.to_csv(os.path.join(HERE, "agreement", "agreement_summary.csv"), index=False, encoding="utf-8-sig")
 
     # disagreements for a joint adjudication meeting (contains model names -> do NOT send to annotators)
-    dis = (A.status != B.status) | (both & (PA != PB)) | (A.reference_wrong != B.reference_wrong)
+    # any disagreement: outcome, full code set, primary code or reference flag
+    dis = (A.status != B.status) | (setA != setB) | (both & (PA != PB)) | (A.reference_wrong != B.reference_wrong)
     out = key.join(A[["chittagonian", "reference", "prediction"]])
     for t, D, P in [("A", A, PA), ("B", B, PB)]:
         out[f"status_{t}"] = D.status; out[f"categories_{t}"] = D.categories
         out[f"primary_{t}"] = P; out[f"refwrong_{t}"] = D.reference_wrong; out[f"note_{t}"] = D.note
     out[dis].to_csv(os.path.join(HERE, "agreement", "disagreements_for_adjudication.csv"), encoding="utf-8-sig")
-    print(f"\n{int(dis.sum())} items with any disagreement -> disagreements_for_adjudication.csv")
+    print(f"\n{int(dis.sum())} items with any disagreement (outcome: {int((A.status != B.status).sum())}) "
+          "-> disagreements_for_adjudication.csv (NOT adjudicated)")
+    ra = set(key.sample_id[A.reference_wrong == "yes"]); rb = set(key.sample_id[B.reference_wrong == "yes"])
+    print(f"sentences with a reference flagged wrong: A {len(ra)}, B {len(rb)}, both {len(ra & rb)}, "
+          f"at least one {len(ra | rb)} (of 100)")
 
     # per-model outcome counts for each annotator
     pm = []
