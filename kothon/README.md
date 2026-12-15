@@ -1,7 +1,7 @@
 # Kothon external test set (cleaned)
 
 Derived from **Kothon** by Md. Atique Faisal, Farhan Sadaf, Dipta Chowdhury, H.M. Azrof and Monojit Paul Tanmay
-(Mendeley Data, current version 4, DOI [10.17632/2fv6vf9v2z.4](https://doi.org/10.17632/2fv6vf9v2z.4); data article in *Data in Brief* 66, 112789, 2026).
+(Mendeley Data, current version 4, DOI [10.17632/2fv6vf9v2z.4](https://doi.org/10.17632/2fv6vf9v2z.4); data article in *Data in Brief*, article 112789, 2026).
 Licence: **CC BY 4.0**. Please cite the original dataset if you use these files.
 
 | File | What it is |
